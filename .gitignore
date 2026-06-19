@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+
+# Models and large checkpoints
+/models/
+*.gguf
+*.bin
+*.pt
+*.safetensors
+*.onnx
+
+# Runtime data and derived indexes
+data/chroma/
+data/processed/
+data/papers/
+data/docs/
+data/uploads/
+data/sft/
+data/sessions.json
+data/ui_sessions.json
+data/*.log
+**/chroma/
+*.sqlite
+*.sqlite3
+*.db
+
+# Keep small benchmark and seed data versioned
+!data/benchmark/
+!data/benchmark/**
+!data/raw/
+!data/raw/**
+!data/code_samples/
+!data/code_samples/**
+
+# Generated experiment outputs
+.claude/
+analysis/
+benchmark/results/
+outputs/
+runs/
+logs/
+推进情况/
+plan/
+
+# Paper drafts, generated exports and large archives
+*.doc
+*.docx
+*.pdf
+*.tiff
+*.tif
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Keep Markdown documentation versioned
+!docs/**/*.md
+
+# Local planning notes and early drafts
+CLAUDE.md
+COMPETITION_PLAN.md
+DESIGN.md
+ROADMAP.md
+GPT深度思考提示词_*.md
+赛题二_*.md
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# llama.cpp or other external builds
+llama.cpp/
+
+# Environment
+.env
+*.log

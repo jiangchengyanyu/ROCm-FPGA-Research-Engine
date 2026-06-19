@@ -1,0 +1,45 @@
+# ROCm execution profile. Copy to config/settings.yaml on the ROCm server
+# after confirming the vLLM endpoint and model name.
+
+llm:
+  base_url: "http://127.0.0.1:8000/v1"
+  model_name: "Qwen2.5-14B-Instruct"
+  temperature: 0.2
+  max_tokens: 2048
+  timeout: 180
+
+embedding:
+  model_name: "BAAI/bge-large-zh-v1.5"
+  local_path: "./models/BAAI/bge-large-zh-v1___5"
+  device: "cpu"
+  batch_size: 16
+  dimension: 1024
+  normalize: true
+  fallback_model: "BAAI/bge-small-zh-v1.5"
+  fallback_dimension: 512
+
+reranker:
+  model_name: "BAAI/bge-reranker-v2-m3"
+  local_path: "./models/BAAI/bge-reranker-v2-m3"
+  device: "cpu"
+
+retrieval:
+  dense_weight: 0.7
+  sparse_weight: 0.3
+  top_k_initial: 20
+  top_k_final: 5
+
+chunking:
+  default_size: 512
+  default_overlap: 64
+  code_chunk_strategy: "function_boundary"
+
+agent:
+  max_conversation_turns: 20
+  tool_timeout_seconds: 30
+
+data:
+  chroma_persist_dir: "data/chroma"
+  papers_dir: "data/papers"
+  code_samples_dir: "data/code_samples"
+  docs_dir: "data/docs"

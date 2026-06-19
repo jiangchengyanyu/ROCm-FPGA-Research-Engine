@@ -1,0 +1,14 @@
+model_name: Qwen2.5-14B-Instruct
+base_url: http://H100_LAN_SERVER:9000/v1
+platform: cuda
+backend: vllm_cuda
+dtype: float16
+max_model_len: 8192
+max_num_seqs_list: [1, 2, 4, 8]
+concurrency_list: [1, 2, 4, 8, 16]
+max_tokens_list: [128, 256, 512]
+prompt_types:
+  - short_hls
+  - code_generation
+  - long_doc_qa
+  - shared_prefix_evidence_pack

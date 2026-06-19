@@ -1,0 +1,36 @@
+schema: model_parallel_config_v1
+model_key: qwen14b
+model_size_label: 14B
+model_family: qwen
+model_name_env: MODEL_14B_NAME
+model_path_env: MODEL_14B_PATH
+default_model_name: Qwen2.5-14B-Instruct
+default_model_path: /app/agent/models/Qwen2.5-14B-Instruct
+
+serving:
+  backend: vllm_rocm
+  dtype: float16
+  max_model_len: 8192
+  max_num_seqs: 1
+  max_tokens: 512
+  gpu_memory_utilization: 0.88
+  trust_remote_code: true
+
+experiments:
+  single_gpu:
+    enabled: true
+    port: 8020
+    gpu_list: "0"
+    tp_size: 1
+  tensor_parallel:
+    enabled: true
+    port_base: 8021
+    tp_sizes: [2, 4, 8]
+    gpu_lists:
+      "2": "0,1"
+      "4": "0,1,2,3"
+      "8": "0,1,2,3,4,5,6,7"
+
+notes:
+  - 14B is the main competition model and should be feasible on one W7900-class 48GB GPU.
+  - TP experiments for 14B are used to prove single-request multi-GPU serving, not to claim mandatory speedup.

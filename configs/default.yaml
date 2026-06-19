@@ -1,0 +1,39 @@
+model:
+  backend: mock
+  base_url: http://127.0.0.1:8000/v1
+  model_name: Qwen2.5-14B-Instruct
+  model_path: /models/Qwen2.5-14B-Instruct
+  dtype: float16
+  max_model_len: 8192
+  temperature: 0.0
+  max_tokens: 2048
+  timeout: 120
+
+retrieval:
+  backend: mock
+  dense_top_k: 50
+  bm25_top_k: 50
+  rerank_top_k: 10
+  evidence_top_k: 6
+  use_rerank: true
+  use_hybrid: true
+  chroma_path: data/chroma
+  collection_name: fpga_papers
+
+verifier:
+  enable_cpp_syntax: true
+  enable_pragma_check: true
+  enable_compile_check: false
+  max_repair_rounds: 1
+
+runtime:
+  collect_rocm_metrics: false
+  amd_smi_interval_sec: 1
+
+paths:
+  processed_data: data/processed
+  indexes: data/indexes
+  benchmark: data/benchmark
+  results: benchmark/results
+  runs: runs
+

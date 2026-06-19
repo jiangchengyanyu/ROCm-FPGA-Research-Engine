@@ -1,0 +1,83 @@
+schema: tp_dp_experiment_matrix_v1
+output_root: benchmark/results/model_parallel
+
+prompt_defaults:
+  prompt_type: code_generation
+  max_tokens: 256
+  num_requests: 4
+  concurrency: 1
+  timeout: 300
+
+p0_required:
+  - name: 14B_single_gpu_baseline
+    model_config: configs/model_parallel_14b.yaml
+    mode: single_gpu
+    tp_size: 1
+    gpu_list: "0"
+    port: 8020
+    goal: baseline endpoint serving
+  - name: 14B_data_parallel_8gpu
+    model_config: configs/model_parallel_14b.yaml
+    mode: data_parallel
+    workers: 8
+    start_port: 8000
+    goal: benchmark task sharding throughput
+  - name: 14B_tp8_single_task
+    model_config: configs/model_parallel_14b.yaml
+    mode: tensor_parallel
+    tp_size: 8
+    gpu_list: "0,1,2,3,4,5,6,7"
+    port: 8028
+    goal: prove one request can use eight GPUs
+  - name: large_single_gpu_feasibility
+    model_config: configs/model_parallel_large.yaml
+    mode: single_gpu
+    tp_size: 1
+    gpu_list: "0"
+    port: 8050
+    goal: larger model single-GPU feasibility or OOM evidence
+  - name: large_tp4_single_task
+    model_config: configs/model_parallel_large.yaml
+    mode: tensor_parallel
+    tp_size: 4
+    gpu_list: "0,1,2,3"
+    port: 8054
+    goal: larger model multi-GPU serving
+  - name: large_tp8_single_task
+    model_config: configs/model_parallel_large.yaml
+    mode: tensor_parallel
+    tp_size: 8
+    gpu_list: "0,1,2,3,4,5,6,7"
+    port: 8058
+    goal: larger model full-node serving
+
+p1_additions:
+  - name: 14B_tp2_tp4_tp8_sweep
+    model_config: configs/model_parallel_14b.yaml
+    mode: tensor_parallel_sweep
+    tp_sizes: [2, 4, 8]
+    port_base: 8030
+  - name: large_tp2_tp4_tp8_sweep
+    model_config: configs/model_parallel_large.yaml
+    mode: tensor_parallel_sweep
+    tp_sizes: [2, 4, 8]
+    port_base: 8060
+  - name: large_hybrid_tp2_dp4
+    model_config: configs/model_parallel_large.yaml
+    mode: hybrid_tp_dp
+    tp_size: 2
+    dp_groups: 4
+    ports: [8070, 8071, 8072, 8073]
+    gpu_lists: ["0,1", "2,3", "4,5", "6,7"]
+  - name: large_hybrid_tp4_dp2
+    model_config: configs/model_parallel_large.yaml
+    mode: hybrid_tp_dp
+    tp_size: 4
+    dp_groups: 2
+    ports: [8080, 8081]
+    gpu_lists: ["0,1,2,3", "4,5,6,7"]
+
+evidence_rules:
+  - Missing result files must be reported as "missing, need rerun".
+  - Endpoint startup failures and OOM logs are evidence and must not be deleted.
+  - Local endpoint-unavailable smoke tests are validation only, not ROCm evidence.

@@ -1,0 +1,13 @@
+patterns:
+  - symptom: missing ap_int header
+    error_regex: "ap_(u)?int.*not.*declared|unknown type.*ap_(u)?int"
+    root_cause: "The generated HLS code uses ap_int/ap_uint but does not include the Vitis HLS arbitrary precision integer header."
+    fix_strategy: "Add #include <ap_int.h> before using ap_int or ap_uint."
+    bad_example: "ap_uint<32> x;"
+    good_example: "#include <ap_int.h>\nap_uint<32> x;"
+    tags: ["header", "ap_int", "type"]
+  - symptom: pipeline pragma outside loop
+    error_regex: "PIPELINE.*ignored|pragma.*PIPELINE.*not applied"
+    root_cause: "The PIPELINE pragma is not placed close to the loop or function region intended for pipelining."
+    fix_strategy: "Place #pragma HLS PIPELINE II=1 directly inside the target loop or at the top of the target function body."
+    tags: ["pragma", "PIPELINE", "loop"]

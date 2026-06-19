@@ -1,0 +1,18 @@
+extends: configs/default.yaml
+
+model:
+  backend: mock
+  temperature: 0.0
+  max_tokens: 2048
+
+retrieval:
+  backend: processed
+  evidence_top_k: 6
+
+verifier:
+  enable_compile_check: false
+  max_repair_rounds: 1
+
+paths:
+  results: benchmark/results
+  runs: runs

@@ -1,0 +1,37 @@
+schema: model_parallel_config_v1
+model_key: qwen_large
+model_size_label: large_qwen
+model_family_env: LARGE_MODEL_FAMILY
+model_name_env: LARGE_MODEL_NAME
+model_path_env: LARGE_MODEL_PATH
+default_model_name: __set_LARGE_MODEL_NAME_on_remote__
+default_model_path: __set_LARGE_MODEL_PATH_on_remote__
+
+serving:
+  backend: vllm_rocm
+  dtype: float16
+  max_model_len: 8192
+  max_num_seqs: 1
+  max_tokens: 512
+  gpu_memory_utilization: 0.88
+  trust_remote_code: true
+
+experiments:
+  single_gpu:
+    enabled: true
+    port: 8050
+    gpu_list: "0"
+    tp_size: 1
+  tensor_parallel:
+    enabled: true
+    port_base: 8051
+    tp_sizes: [2, 4, 8]
+    gpu_lists:
+      "2": "0,1"
+      "4": "0,1,2,3"
+      "8": "0,1,2,3,4,5,6,7"
+
+notes:
+  - Do not hard-code a large-model repository in code.
+  - Single-GPU OOM for a larger model is valid feasibility evidence if logs and summaries are preserved.
+  - TP4/TP8 should be attempted only after the remote ROCm environment preflight succeeds.

@@ -1,0 +1,274 @@
+# FPGA Knowledge Agent — Evaluation Test Set
+# 50 queries covering all 4 tool types and common FPGA topics.
+#
+# Fields:
+#   id: unique identifier
+#   query: user question
+#   expected_tool: which tool should be selected (paper | code | doc | design)
+#   expected_keywords: key terms the answer should contain (for LLM judge)
+
+queries:
+  # ── Paper search (12 queries) ──
+  - id: P01
+    query: "FPGA加速Transformer推理的最新研究进展有哪些？"
+    expected_tool: paper
+    expected_keywords: ["Transformer", "FPGA", "加速"]
+
+  - id: P02
+    query: "最近三年在FPGA上部署大语言模型有哪些代表性的论文？"
+    expected_tool: paper
+    expected_keywords: ["LLM", "FPGA", "论文", "加速"]
+
+  - id: P03
+    query: "有没有关于FPGA视觉Transformer加速的综述文章？"
+    expected_tool: paper
+    expected_keywords: ["Vision Transformer", "FPGA", "综述", "加速器"]
+
+  - id: P04
+    query: "二值化神经网络在FPGA上的最新加速研究成果"
+    expected_tool: paper
+    expected_keywords: ["二值化", "FPGA", "加速", "BNN"]
+
+  - id: P05
+    query: "基于数据流架构的FPGA深度学习加速器有什么最新论文？"
+    expected_tool: paper
+    expected_keywords: ["数据流", "FPGA", "深度学习", "加速器"]
+
+  - id: P06
+    query: "FPGA加速CNN推理的state of the art方法有哪些？"
+    expected_tool: paper
+    expected_keywords: ["CNN", "FPGA", "加速", "SOTA"]
+
+  - id: P07
+    query: "关于FPGA模型压缩和量化技术有什么最新研究？"
+    expected_tool: paper
+    expected_keywords: ["模型压缩", "量化", "FPGA"]
+
+  - id: P08
+    query: "有人做过FPGA加速推荐系统DNN的研究吗？"
+    expected_tool: paper
+    expected_keywords: ["推荐系统", "DNN", "FPGA"]
+
+  - id: P09
+    query: "Transformer稀疏注意力在FPGA上的加速研究"
+    expected_tool: paper
+    expected_keywords: ["稀疏注意力", "Transformer", "FPGA"]
+
+  - id: P10
+    query: "FPGA上实现图神经网络加速的最新论文"
+    expected_tool: paper
+    expected_keywords: ["图神经网络", "GNN", "FPGA"]
+
+  - id: P11
+    query: "基于HBM的FPGA加速器设计有什么相关研究？"
+    expected_tool: paper
+    expected_keywords: ["HBM", "FPGA", "加速器", "带宽"]
+
+  - id: P12
+    query: "学术界是怎么解决FPGA上Softmax计算瓶颈的？"
+    expected_tool: paper
+    expected_keywords: ["Softmax", "FPGA", "加速", "瓶颈"]
+
+  # ── Doc QA (14 queries) ──
+  - id: D01
+    query: "Vitis HLS中pipeline和dataflow有什么区别？各适用于什么场景？"
+    expected_tool: doc
+    expected_keywords: ["pipeline", "dataflow", "区别", "场景"]
+
+  - id: D02
+    query: "HLS中如何通过pragma实现循环展开优化？"
+    expected_tool: doc
+    expected_keywords: ["pragma", "UNROLL", "循环展开", "优化"]
+
+  - id: D03
+    query: "Vitis HLS的数组分割有哪些方式？array_partition的complete和cyclic有什么区别？"
+    expected_tool: doc
+    expected_keywords: ["array_partition", "complete", "cyclic", "数组分割"]
+
+  - id: D04
+    query: "HLS综合优化中，怎么减少DSP资源的消耗？"
+    expected_tool: doc
+    expected_keywords: ["DSP", "资源", "优化", "pragma"]
+
+  - id: D05
+    query: "pragma HLS INTERFACE有什么常见用法？怎么配置AXI接口？"
+    expected_tool: doc
+    expected_keywords: ["INTERFACE", "AXI", "pragma", "接口"]
+
+  - id: D06
+    query: "Vitis HLS中怎么处理数据流中的任务间通信？"
+    expected_tool: doc
+    expected_keywords: ["dataflow", "通信", "task", "FIFO"]
+
+  - id: D07
+    query: "HLS综合后时序不满足怎么办？有哪些优化技巧？"
+    expected_tool: doc
+    expected_keywords: ["时序", "优化", "pragma", "频率"]
+
+  - id: D08
+    query: "pragma HLS PIPELINE的II参数怎么设置？rewind是什么意思？"
+    expected_tool: doc
+    expected_keywords: ["PIPELINE", "II", "rewind", "pragma"]
+
+  - id: D09
+    query: "怎么在HLS中实现双缓冲来优化数据传输？"
+    expected_tool: doc
+    expected_keywords: ["双缓冲", "数据传输", "优化"]
+
+  - id: D10
+    query: "Vitis HLS的function_inlining和dataflow有什么区别？"
+    expected_tool: doc
+    expected_keywords: ["inline", "dataflow", "函数", "优化"]
+
+  - id: D11
+    query: "Stream和FIFO在HLS数据流设计中怎么选择？"
+    expected_tool: doc
+    expected_keywords: ["stream", "FIFO", "数据流", "HLS"]
+
+  - id: D12
+    query: "HLS中怎么配置AXI4-Stream接口来优化带宽？"
+    expected_tool: doc
+    expected_keywords: ["AXI4-Stream", "带宽", "接口", "pragma"]
+
+  - id: D13
+    query: "Vitis HLS综合报告中怎么看pipeline的II和延迟？"
+    expected_tool: doc
+    expected_keywords: ["综合报告", "pipeline", "II", "延迟"]
+
+  - id: D14
+    query: "HLS中的loop_tripcount pragma什么时候需要使用？"
+    expected_tool: doc
+    expected_keywords: ["loop_tripcount", "pragma", "循环"]
+
+  # ── Code analysis (12 queries) ──
+  - id: C01
+    query: "写一个HLS矩阵乘法的代码，带pipeline优化"
+    expected_tool: code
+    expected_keywords: ["矩阵乘法", "pipeline", "pragma", "HLS"]
+
+  - id: C02
+    query: "给一个AXI4-Stream接口的HLS代码示例"
+    expected_tool: code
+    expected_keywords: ["AXI4-Stream", "pragma", "接口", "HLS"]
+
+  - id: C03
+    query: "HLS中dataflow写法的代码怎么写？给个具体的例子"
+    expected_tool: code
+    expected_keywords: ["dataflow", "pragma", "task", "代码"]
+
+  - id: C04
+    query: "怎么用pragma HLS ARRAY_PARTITION写一个完全分割的数组？"
+    expected_tool: code
+    expected_keywords: ["ARRAY_PARTITION", "complete", "pragma", "代码"]
+
+  - id: C05
+    query: "HLS实现复数矩阵乘法的代码示例"
+    expected_tool: code
+    expected_keywords: ["复数", "矩阵乘法", "HLS", "代码"]
+
+  - id: C06
+    query: "给一个带Burst读写的AXI Master接口Verilog/Vitis代码"
+    expected_tool: code
+    expected_keywords: ["AXI", "Burst", "Master", "pragma"]
+
+  - id: C07
+    query: "HLS中怎么写双缓冲ping-pong buffer的代码？"
+    expected_tool: code
+    expected_keywords: ["双缓冲", "ping-pong", "HLS", "代码"]
+
+  - id: C08
+    query: "实现一个HLS浮点向量加法器，带pipeline和unroll"
+    expected_tool: code
+    expected_keywords: ["浮点", "向量", "pipeline", "unroll"]
+
+  - id: C09
+    query: "写一个HLS FIR滤波器的代码示例，带coeff数组分割"
+    expected_tool: code
+    expected_keywords: ["FIR", "滤波器", "array_partition", "HLS"]
+
+  - id: C10
+    query: "HLS中怎么实现FFT？给个代码示例"
+    expected_tool: code
+    expected_keywords: ["FFT", "HLS", "pragma", "实现"]
+
+  - id: C11
+    query: "给一个HLS中pragma HLS STREAM和FIFO用法的代码"
+    expected_tool: code
+    expected_keywords: ["STREAM", "FIFO", "pragma", "HLS"]
+
+  - id: C12
+    query: "HLS中多维数组的循环嵌套优化代码怎么写？"
+    expected_tool: code
+    expected_keywords: ["多维数组", "循环嵌套", "优化", "pragma"]
+
+  # ── Design advice (12 queries) ──
+  - id: A01
+    query: "设计一个低延迟的BERT推理加速器，给一个完整的设计方案"
+    expected_tool: design
+    expected_keywords: ["BERT", "低延迟", "加速器", "设计"]
+
+  - id: A02
+    query: "如何设计一个FPGA上高性能的ViT加速器？需要参考哪些论文和技术？"
+    expected_tool: design
+    expected_keywords: ["ViT", "加速器", "设计", "FPGA"]
+
+  - id: A03
+    query: "在2024年，设计FPGA Transformer加速器需要注意哪些最新的设计趋势？"
+    expected_tool: design
+    expected_keywords: ["Transformer", "加速器", "设计趋势", "FPGA"]
+
+  - id: A04
+    query: "设计一个用于边缘设备的FPGA CNN推理加速器，需要考虑什么？"
+    expected_tool: design
+    expected_keywords: ["边缘设备", "CNN", "加速器", "FPGA"]
+
+  - id: A05
+    query: "怎么设计一个能同时支持多个模型的FPGA加速器架构？"
+    expected_tool: design
+    expected_keywords: ["多模型", "加速器", "架构", "FPGA"]
+
+  - id: A06
+    query: "设计一个面向大语言模型的FPGA推理加速系统，给一个方案"
+    expected_tool: design
+    expected_keywords: ["大语言模型", "推理", "加速", "FPGA"]
+
+  - id: A07
+    query: "怎么设计FPGA上高性能的矩阵乘法IP核？"
+    expected_tool: design
+    expected_keywords: ["矩阵乘法", "IP核", "FPGA", "设计"]
+
+  - id: A08
+    query: "做图像识别的FPGA加速方案应该怎么设计？"
+    expected_tool: design
+    expected_keywords: ["图像识别", "加速", "FPGA", "方案"]
+
+  - id: A09
+    query: "如何设计FPGA上的稀疏神经网络加速器？核心设计要点有哪些？"
+    expected_tool: design
+    expected_keywords: ["稀疏", "神经网络", "加速器", "设计要点"]
+
+  - id: A10
+    query: "设计一个具有可扩展性的多FPGA协同推理加速集群方案"
+    expected_tool: design
+    expected_keywords: ["多FPGA", "协同", "集群", "可扩展"]
+
+  - id: A11
+    query: "设计FPGA加速器时，怎么在延迟和功耗之间做平衡？"
+    expected_tool: design
+    expected_keywords: ["延迟", "功耗", "平衡", "FPGA"]
+
+  - id: A12
+    query: "设计FPGA加速器的数据通路时，应该怎么规划片上和片外存储？"
+    expected_tool: design
+    expected_keywords: ["数据通路", "片上存储", "片外存储", "FPGA"]
+
+# ── Metadata ──
+metadata:
+  version: "1.0"
+  created: "2026-05-21"
+  total_queries: 50
+  categories:
+    paper_search: 12
+    documentation_qa: 14
+    code_analysis: 12
+    design_advice: 12

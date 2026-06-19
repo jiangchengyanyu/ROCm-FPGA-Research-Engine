@@ -1,0 +1,30 @@
+extends: configs/default.yaml
+
+model:
+  backend: vllm
+  base_url: http://127.0.0.1:8000/v1
+  model_name: Qwen2.5-14B-Instruct
+  model_path: /models/Qwen2.5-14B-Instruct
+  dtype: float16
+  max_model_len: 8192
+  temperature: 0.0
+  max_tokens: 2048
+  timeout: 180
+
+retrieval:
+  backend: processed
+  chroma_path: data/chroma
+  collection_name: fpga_papers
+  use_rerank: true
+  use_hybrid: true
+  evidence_top_k: 6
+
+verifier:
+  enable_cpp_syntax: true
+  enable_pragma_check: true
+  enable_compile_check: false
+  max_repair_rounds: 2
+
+runtime:
+  collect_rocm_metrics: true
+  amd_smi_interval_sec: 1

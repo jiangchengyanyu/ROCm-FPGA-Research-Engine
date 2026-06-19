@@ -1,0 +1,25 @@
+# FPGA Knowledge Agent — Paper search keywords
+# One keyword per line. Lines starting with # are ignored.
+# Run: python scripts/download_papers.py -f config/paper_keywords.txt --max 10 --list
+
+# Core: FPGA + Transformer/ViT acceleration
+FPGA Vision Transformer accelerator
+FPGA transformer inference acceleration
+hardware acceleration attention mechanism FPGA
+ViT FPGA implementation HLS
+
+# HLS optimization
+HLS optimization deep learning accelerator
+Vitis HLS neural network acceleration
+FPGA-based deep learning accelerator survey
+
+# Specific techniques
+sparse attention FPGA hardware
+quantization FPGA neural network inference
+systolic array FPGA transformer
+Winograd FPGA convolution accelerator
+
+# LLM on FPGA
+FPGA large language model inference
+LLM acceleration FPGA edge device
+FPGA-based LLM inference optimization
